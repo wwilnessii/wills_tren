@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой фитнес</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Мой фитнес</h1>
+    <input type="date" id="datePicker">
+  </header>
+
+  <main>
+    <!-- Еда за день -->
+    <section class="card">
+      <h2>Что я съела сегодня</h2>
+      <div class="add-food">
+        <input type="text" id="foodName" placeholder="Название">
+        <input type="number" id="foodGrams" placeholder="Граммы" value="100">
+        <input type="number" id="foodCal" placeholder="Ккал/100г">
+        <input type="number" id="foodProt" placeholder="Б/100г">
+        <input type="number" id="foodFat" placeholder="Ж/100г">
+        <input type="number" id="foodCarb" placeholder="У/100г">
+        <button id="addFoodBtn">Добавить</button>
+      </div>
+      <table id="foodTable">
+        <thead>
+          <tr><th>Продукт</th><th>Г</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="totals" id="foodTotals"></div>
+    </section>
+
+    <!-- Конструктор блюд -->
+    <section class="card">
+      <h2>Конструктор блюд</h2>
+      <input type="text" id="recipeName" placeholder="Название блюда">
+      <div id="ingredientList"></div>
+      <button id="addIngredientBtn">+ Ингредиент</button>
+      <div class="add-food" style="margin-top:8px;">
+        <input type="number" id="totalWeight" placeholder="Вес готового блюда, г">
+        <button id="saveRecipeBtn">Сохранить блюдо</button>
+      </div>
+      <hr>
+      <h3>Записать блюдо в дневник</h3>
+      <select id="recipeSelect"></select>
+      <input type="number" id="recipeGrams" placeholder="Съедено, г" value="100">
+      <button id="eatRecipeBtn">Добавить в еду</button>
+    </section>
+
+    <!-- Тренировка -->
+    <section class="card">
+      <h2>Тренировка</h2>
+      <div class="workout-buttons">
+        <button data-status="trained">✓ Тренировка</button>
+        <button data-status="rest">○ Отдых</button>
+        <button data-status="missed">✗ Пропуск</button>
+      </div>
+      <p id="workoutStatus">Статус: не отмечено</p>
+    </section>
+
+    <!-- История -->
+    <section class="card">
+      <h2>История за 7 дней</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
