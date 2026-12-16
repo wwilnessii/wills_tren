@@ -1,21 +1,21 @@
 // ========== 1. Firebase ==========
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "ВСТАВЬТЕ_СЮДА",
-  authDomain: "ВСТАВЬТЕ_СЮДА",
-  databaseURL: "ВСТАВЬТЕ_СЮДА",
-  projectId: "ВСТАВЬТЕ_СЮДА",
-  storageBucket: "ВСТАВЬТЕ_СЮДА",
-  messagingSenderId: "ВСТАВЬТЕ_СЮДА",
-  appId: "ВСТАВЬТЕ_СЮДА"
+  apiKey: "AIzaSyDo8op9odxZwGxP1rn5qBxH0i_xHx1UTuM",
+  authDomain: "wills-tren.firebaseapp.com",
+  databaseURL: "https://wills-tren-default-rtdb.firebaseio.com",
+  projectId: "wills-tren",
+  storageBucket: "wills-tren.firebasestorage.app",
+  messagingSenderId: "1039469199198",
+  appId: "1:1039469199198:web:d38c2537525aa7e9f359cf"
 };
 
+// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
 // ========== 2. Утилиты ==========
 const datePicker = document.getElementById('datePicker');
 function todayStr() { return new Date().toISOString().slice(0, 10); }
-
 // ========== 3. Еда за день ==========
 function renderMeals(list) {
   list = list || [];
